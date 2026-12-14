@@ -6,7 +6,9 @@
     {"src": "sw.js", "use": "@vercel/static"},
     {"src": "robots.txt", "use": "@vercel/static"},
     {"src": "sitemap.xml", "use": "@vercel/static"},
-    {"src": "ads.txt", "use": "@vercel/static"}
+    {"src": "ads.txt", "use": "@vercel/static"},
+    {"src": "*.png", "use": "@vercel/static"},
+    {"src": "*.ico", "use": "@vercel/static"}
   ],
   "routes": [
     {"src": "/api/(.*)", "dest": "/api/$1"},
@@ -20,6 +22,11 @@
     {"src": "/contato", "dest": "/contato.html"},
     {"src": "/sobre", "dest": "/sobre.html"},
     {"src": "/inovacao", "dest": "/inovacao.html"},
+    {"src": "/og-image.png", "dest": "/og-image.png"},
+    {"src": "/favicon.ico", "dest": "/favicon.ico"},
+    {"src": "/favicon.png", "dest": "/favicon.png"},
+    {"src": "/privacidade", "dest": "/privacidade.html"},
+    {"src": "/termos", "dest": "/termos.html"},
     {"src": "/", "dest": "/index.html"}
   ],
   "headers": [

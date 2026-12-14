@@ -41,6 +41,9 @@
         footer { border-top: 1px solid rgba(248,153,26,0.1); padding: 24px 20px; text-align: center; color: #64748b; font-size: 13px; }
         footer a { color: #f8991a; text-decoration: none; margin: 0 8px; }
     </style>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/favicon.png">
 </head>
 <body>
 <header>
@@ -63,6 +66,7 @@
 <main>
     <h1 data-i18n="page_title">Entre em Contato</h1>
     <p class="subtitle" data-i18n="page_sub">Tem dúvidas sobre Bitcoin, o conversor ou o e-book? Fale com a gente.</p>
+    <p class="subtitle">Você também pode falar com a gente no Instagram <a href="https://www.instagram.com/bitcoinagorabr" target="_blank" rel="noopener" style="color:#f8991a;font-weight:600;">@bitcoinagorabr</a>.</p>
     <div class="card">
         <div class="form-row">
             <div class="form-group" style="margin-bottom:0">
@@ -83,7 +87,7 @@
             <textarea id="contact_message" data-placeholder-i18n="ph_message" placeholder="Descreva sua mensagem..."></textarea>
         </div>
         <button class="btn" id="sendBtn" onclick="sendEmail()" data-i18n="btn_send">Enviar Mensagem</button>
-        <div id="successMessage" class="msg success" data-i18n="msg_success">✅ Mensagem enviada com sucesso!</div>
+        <div id="successMessage" class="msg success" data-i18n="msg_success">✅ Mensagem copiada! Cole na conversa do Instagram @bitcoinagorabr.</div>
         <div id="errorMessage" class="msg error" data-i18n="msg_error">❌ Erro ao enviar. Tente novamente.</div>
     </div>
 </main>
@@ -94,9 +98,10 @@
         <a href="/" data-i18n="nav_home">Início</a>
         <a href="/converter-bitcoin-real" data-i18n="footer_brl">Conversor BRL</a>
         <a href="/converter-bitcoin-dolar" data-i18n="footer_usd">Conversor USD</a>
-        <a href="/sobre" data-i18n="footer_about">Sobre & Legal</a>
+        <a href="/sobre" data-i18n="footer_about">Sobre</a>
         <a href="/inovacao" data-i18n="footer_innov">Inovação</a>
     </p>
+    <p style="margin-top:8px"><a href="/sobre">Sobre</a> · <a href="/privacidade">Privacidade</a> · <a href="/termos">Termos</a> · <a href="/contato">Contato</a></p>
 </footer>
 
 <script>
@@ -108,7 +113,7 @@ const i18n = {
         label_name: 'Nome', label_email: 'Email', label_subject: 'Assunto', label_message: 'Mensagem',
         ph_name: 'Seu nome completo', ph_subject: 'Qual é sua dúvida?', ph_message: 'Descreva sua mensagem...',
         btn_send: 'Enviar Mensagem',
-        msg_success: '✅ Mensagem enviada com sucesso!',
+        msg_success: '✅ Mensagem copiada! Cole na conversa do Instagram @bitcoinagorabr.',
         msg_error: '❌ Erro ao enviar. Tente novamente.',
         footer_copy: '© 2026 Bitcoin Agora',
         footer_brl: 'Conversor BRL', footer_usd: 'Conversor USD',
@@ -122,7 +127,7 @@ const i18n = {
         label_name: 'Name', label_email: 'Email', label_subject: 'Subject', label_message: 'Message',
         ph_name: 'Your full name', ph_subject: 'What is your question?', ph_message: 'Describe your message...',
         btn_send: 'Send Message',
-        msg_success: '✅ Message sent successfully!',
+        msg_success: '✅ Message copied! Paste it into the Instagram chat @bitcoinagorabr.',
         msg_error: '❌ Error sending. Please try again.',
         footer_copy: '© 2026 Bitcoin Agora',
         footer_brl: 'BRL Converter', footer_usd: 'USD Converter',
@@ -136,7 +141,7 @@ const i18n = {
         label_name: 'Nombre', label_email: 'Correo electrónico', label_subject: 'Asunto', label_message: 'Mensaje',
         ph_name: 'Tu nombre completo', ph_subject: '¿Cuál es tu pregunta?', ph_message: 'Describe tu mensaje...',
         btn_send: 'Enviar Mensaje',
-        msg_success: '✅ ¡Mensaje enviado con éxito!',
+        msg_success: '✅ ¡Mensaje copiado! Pégalo en el chat de Instagram @bitcoinagorabr.',
         msg_error: '❌ Error al enviar. Inténtalo de nuevo.',
         footer_copy: '© 2026 Bitcoin Agora',
         footer_brl: 'Conversor BRL', footer_usd: 'Conversor USD',
@@ -173,10 +178,15 @@ async function sendEmail() {
     const message = document.getElementById('contact_message').value.trim();
     const t = i18n[currentLang];
     if (!name || !email || !subject || !message) { alert(t.alert_fill); return; }
-    const mailto = `mailto:alexpromptia@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent('De: ' + name + ' <' + email + '>\n\n' + message)}`;
-    window.open(mailto);
+    const text = subject + '
+
+' + message + '
+
+— ' + name + ' (' + email + ')';
+    try { await navigator.clipboard.writeText(text); } catch (e) { /* clipboard indisponível */ }
+    window.open('https://www.instagram.com/bitcoinagorabr', '_blank', 'noopener');
     document.getElementById('successMessage').style.display = 'block';
-    setTimeout(() => { document.getElementById('successMessage').style.display = 'none'; }, 5000);
+    setTimeout(() => { document.getElementById('successMessage').style.display = 'none'; }, 8000);
 }
 </script>
 </body>
