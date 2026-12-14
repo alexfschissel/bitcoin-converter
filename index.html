@@ -1693,7 +1693,7 @@ const translations = {
         form_subject: 'Assunto',
         form_message: 'Mensagem',
         btn_send: 'Enviar Mensagem',
-        msg_success: 'Mensagem enviada com sucesso!',
+        msg_success: 'Mensagem copiada! Cole na conversa do Instagram @bitcoinagorabr.',
         msg_error: 'Erro ao enviar mensagem. Tente novamente.'
     },
 
@@ -1831,7 +1831,7 @@ const translations = {
         form_subject: 'Subject',
         form_message: 'Message',
         btn_send: 'Send Message',
-        msg_success: 'Message sent successfully!',
+        msg_success: 'Message copied! Paste it into the Instagram chat @bitcoinagorabr.',
         msg_error: 'Error sending message. Please try again.'
     },
 
@@ -1969,7 +1969,7 @@ const translations = {
         form_subject: 'Asunto',
         form_message: 'Mensaje',
         btn_send: 'Enviar Mensaje',
-        msg_success: '¡Mensaje enviado con éxito!',
+        msg_success: '¡Mensaje copiado! Pégalo en el chat de Instagram @bitcoinagorabr.',
         msg_error: 'Error al enviar el mensaje. Inténtalo de nuevo.'
     }
 };
@@ -2156,25 +2156,14 @@ async function sendEmail() {
     if (!name || !email || !subject || !message) {
         alert('Preencha todos os campos!'); return;
     }
-    if (typeof emailjs !== 'undefined') {
-        try {
-            const response = await emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', {
-                to_email: 'alexpromptia@gmail.com',
-                from_name: name, from_email: email, subject: subject, message: message
-            });
-            if (response.status === 200) {
-                showFormMessage('success');
-                document.getElementById('contact_name').value = '';
-                document.getElementById('contact_email').value = '';
-                document.getElementById('contact_subject').value = '';
-                document.getElementById('contact_message').value = '';
-            }
-        } catch (error) { showFormMessage('error'); }
-    } else {
-        const mailto = `mailto:alexpromptia@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent('De: ' + name + ' <' + email + '>\n\n' + message)}`;
-        window.open(mailto);
-        showFormMessage('success');
-    }
+    const text = subject + '
+
+' + message + '
+
+— ' + name + ' (' + email + ')';
+    try { await navigator.clipboard.writeText(text); } catch (e) { /* clipboard indisponível: usuário cola manualmente */ }
+    window.open('https://www.instagram.com/bitcoinagorabr', '_blank', 'noopener');
+    showFormMessage('success');
 }
 
 function showFormMessage(type) {
@@ -2193,48 +2182,6 @@ updatePrice();
 setInterval(updatePrice, 30000);
 </script>
 
-
-<!-- ADSTERRA MONETIZATION - Placement IDs -->
-<!-- Popunder: carrega após 5 segundos para não interferir -->
-<script type="text/javascript">
-setTimeout(function() {
-  try {
-    var s = document.createElement('script');
-    s.type = 'text/javascript';
-    s.async = true;
-    s.src = '//pl29449197.cpmrevenuegate.com/29449197/invoke.js';
-    document.body.appendChild(s);
-  } catch(e) { console.log('Adsterra popunder:', e); }
-}, 5000);
-</script>
-
-<!-- Native Banner 728x90 -->
-<div id="container-29449202" style="text-align:center; margin: 20px 0;"></div>
-<script type="text/javascript">
-setTimeout(function() {
-  try {
-    var s = document.createElement('script');
-    s.type = 'text/javascript';
-    s.async = true;
-    s.src = '//pl29449202.cpmrevenuegate.com/29449202/invoke.js';
-    document.body.appendChild(s);
-  } catch(e) { console.log('Adsterra 728x90:', e); }
-}, 3000);
-</script>
-
-<!-- Banner 320x50 Mobile -->
-<div id="container-29449200" style="text-align:center; margin: 15px 0;"></div>
-<script type="text/javascript">
-setTimeout(function() {
-  try {
-    var s = document.createElement('script');
-    s.type = 'text/javascript';
-    s.async = true;
-    s.src = '//pl29449200.cpmrevenuegate.com/29449200/invoke.js';
-    document.body.appendChild(s);
-  } catch(e) { console.log('Adsterra 320x50:', e); }
-}, 4000);
-</script>
 
 </body>
 </html>
