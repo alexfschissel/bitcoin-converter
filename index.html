@@ -612,6 +612,78 @@
             background: #1a2332;
             box-shadow: 0 0 0 3px rgba(248,153,26,0.1);
         }
+
+        /* ========== 2026 DESIGN POLISH: modern, accessible, conversion ========== */
+        :root {
+            --bg: #0b0f14; --surface: #151d29; --surface-2: #1a2434;
+            --text: #eef2f7; --muted: #b3c0d1; --faint: #93a5bb;
+            --accent: #f7931a; --accent-2: #ffb454; --line: rgba(247,147,26,.22);
+            --radius: 18px;
+        }
+        html { scroll-behavior: smooth; }
+        body { background: var(--bg); color: var(--text); font-size: 16.5px; -webkit-font-smoothing: antialiased; }
+        ::selection { background: var(--accent); color: #14100a; }
+        :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; border-radius: 6px; }
+        .skip-link { position: absolute; left: 16px; top: -60px; z-index: 2000; background: var(--accent); color: #14100a; font-weight: 800; padding: 12px 18px; border-radius: 0 0 12px 12px; text-decoration: none; transition: top .2s; }
+        .skip-link:focus { top: 0; }
+        header { background: rgba(11,15,20,.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,.07); }
+        .header-content { max-width: 1120px; }
+        .logo { color: var(--text); letter-spacing: -.02em; }
+        .lang button { min-height: 38px; min-width: 44px; font-size: 11px; border-radius: 999px; color: var(--muted); }
+        .hero { min-height: auto; padding: 56px 20px 48px; background: radial-gradient(900px 480px at 50% -10%, rgba(247,147,26,.16), transparent 65%), linear-gradient(180deg, #0d131c, var(--bg)); }
+        .hero-content { max-width: 760px; }
+        .bitcoin-icon-hero { width: 88px; height: 88px; margin: 0 auto 22px; display: grid; place-items: center; font-size: 52px; font-weight: 800; color: #1a1206; background: linear-gradient(145deg, var(--accent-2), var(--accent)); border-radius: 50%; box-shadow: 0 18px 44px rgba(247,147,26,.32); animation: none; }
+        .hero-title { color: var(--text); letter-spacing: -.035em; line-height: 1.04; text-shadow: none; animation: none; }
+        .hero-subtitle { color: var(--accent-2); animation: none; }
+        .hero-description { color: var(--muted); animation: none; }
+        .price-ticker { background: linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.02)); border: 1px solid var(--line); border-radius: 22px; padding: 26px 22px; box-shadow: 0 24px 60px rgba(0,0,0,.38); animation: none; }
+        .ticker-label, .stat-label, .form-label { color: var(--faint); }
+        .price-display { color: var(--text); letter-spacing: -.03em; animation: none; font-variant-numeric: tabular-nums; }
+        .price-brl { color: var(--accent-2); font-variant-numeric: tabular-nums; }
+        .stat-box { background: rgba(255,255,255,.035); border-color: rgba(255,255,255,.08); border-radius: 14px; }
+        .stat-value { color: var(--text); font-variant-numeric: tabular-nums; }
+        .api-status { color: var(--faint); font-size: 11.5px; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 6px; }
+        .cta-button { min-height: 54px; padding: 15px 30px; border-radius: 999px; background: linear-gradient(135deg, var(--accent-2), var(--accent)); color: #1a1206; text-transform: none; letter-spacing: 0; font-size: 16px; box-shadow: 0 14px 34px rgba(247,147,26,.30); animation: none; }
+        .cta-secondary { display: inline-flex; align-items: center; min-height: 54px; padding: 15px 28px; border-radius: 999px; border: 1px solid var(--line); color: var(--text); background: rgba(255,255,255,.04); text-decoration: none; font-weight: 700; font-size: 16px; transition: border-color .2s, background .2s, transform .2s; }
+        .cta-secondary:hover { border-color: var(--accent); background: rgba(247,147,26,.10); transform: translateY(-2px); }
+        .hero-trust { margin-top: 16px; color: var(--faint); font-size: 13.5px; }
+        .main-wrapper { max-width: 1120px; }
+        .section { padding: 44px 20px; }
+        .section-title { letter-spacing: -.025em; line-height: 1.15; }
+        .section p, .section ul { color: var(--muted); max-width: 76ch; }
+        .section p { line-height: 1.75; }
+        .converter-card, .cta-ebook, .affiliate-card { background: linear-gradient(180deg, var(--surface-2), var(--surface)); border: 1px solid rgba(255,255,255,.08); border-radius: var(--radius); box-shadow: 0 18px 44px rgba(0,0,0,.28); }
+        .form-input, .form-select, textarea { min-height: 54px; border-radius: 12px; border-color: rgba(255,255,255,.14); background: #0d131c; color: var(--text); }
+        .form-input:focus, .form-select:focus, textarea:focus { outline: 3px solid rgba(247,147,26,.45); outline-offset: 1px; border-color: var(--accent); box-shadow: none; }
+        .result-box { border-radius: 14px; background: rgba(247,147,26,.09); border-color: var(--line); }
+        .result-value { color: var(--text); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+        .ebook-icon { animation: none; }
+        .ebook-title { color: var(--text); letter-spacing: -.025em; }
+        .ebook-desc { color: var(--muted); }
+        .ebook-button, .affiliate-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 999px; background: linear-gradient(135deg, var(--accent-2), var(--accent)); color: #1a1206; border: none; text-transform: none; letter-spacing: 0; box-shadow: 0 12px 28px rgba(247,147,26,.26); }
+        .ebook-button:hover, .affiliate-btn:hover { background: linear-gradient(135deg, #ffc078, var(--accent-2)); transform: translateY(-2px); }
+        .ebook-note { margin-top: 14px; color: var(--faint); font-size: 13.5px; }
+        .affiliate-card { text-align: left; align-items: stretch; }
+        .affiliate-logo { font-size: 34px; }
+        .affiliate-name { color: var(--text); letter-spacing: -.02em; }
+        .affiliate-tag { align-self: flex-start; color: var(--accent-2); }
+        .affiliate-desc { color: var(--muted); font-size: 14.5px; line-height: 1.65; }
+        .affiliate-bonus { text-align: center; border-radius: 10px; }
+        .affiliate-note { color: var(--faint); font-size: 11.5px; text-align: center; }
+        .comparison-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        footer a { min-height: 40px; display: inline-flex; align-items: center; }
+        @media (max-width: 640px) {
+            .hero { padding: 40px 16px 36px; }
+            .bitcoin-icon-hero { width: 72px; height: 72px; font-size: 42px; }
+            .hero-actions > * { width: 100%; justify-content: center; }
+            .section { padding: 34px 16px; }
+            .affiliate-grid { grid-template-columns: 1fr; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+        }
     </style>
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" href="/favicon.png">
@@ -670,7 +742,11 @@
             </div>
         </div>
 
-        <button class="cta-button" onclick="document.querySelector('.main-wrapper').scrollIntoView({behavior:'smooth'})" data-i18n="cta_explore">Explorar Agora ↓</button>
+        <div class="hero-actions">
+            <button class="cta-button" onclick="document.querySelector('.main-wrapper').scrollIntoView({behavior:'smooth'})" data-i18n="cta_explore">Explorar Agora ↓</button>
+            <a class="cta-secondary" href="https://pay.hotmart.com/Q91970052P" target="_blank" rel="noopener sponsored" data-i18n="ebook_button">🚀 Comprar E-book Agora</a>
+        </div>
+        <p class="hero-trust">Conversor gratuito em tempo real · E-book para iniciantes por R$ 29,90 · Sem promessa de retorno</p>
 
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px;width:100%;">
             <a href="/converter-bitcoin-real" style="display:flex;flex-direction:column;align-items:center;gap:4px;background:rgba(248,153,26,0.08);border:1px solid rgba(248,153,26,0.3);border-radius:10px;padding:14px 8px;text-decoration:none;transition:background 0.2s;" onmouseover="this.style.background='rgba(248,153,26,0.18)'" onmouseout="this.style.background='rgba(248,153,26,0.08)'">
@@ -693,7 +769,7 @@
 </section>
 
 <!-- MAIN CONTENT -->
-<div class="main-wrapper">
+<div class="main-wrapper" id="conteudo" role="main">
 
 
     <!-- CONVERSOR -->
@@ -702,11 +778,11 @@
         <div class="converter-card">
             <div class="form-row">
                 <div class="form-group">
-                    <label class="form-label" data-i18n="converter_amount">Quantidade Bitcoin</label>
-                    <input type="number" class="form-input" id="btcAmount" placeholder="1.0" step="0.0001" value="1" onchange="convertCurrency()" oninput="convertCurrency()">
+                    <label class="form-label" for="btcAmount" data-i18n="converter_amount">Quantidade Bitcoin</label>
+                    <input type="number" inputmode="decimal" class="form-input" id="btcAmount" placeholder="1.0" step="0.0001" value="1" onchange="convertCurrency()" oninput="convertCurrency()">
                 </div>
                 <div class="form-group">
-                    <label class="form-label" data-i18n="converter_currency">Moeda</label>
+                    <label class="form-label" for="currency" data-i18n="converter_currency">Moeda</label>
                     <select class="form-select" id="currency" onchange="convertCurrency()">
                         <option value="usd">USD - Dólar Americano</option>
                         <option value="eur">EUR - Euro</option>
@@ -725,7 +801,7 @@
             </div>
             <div class="result-box">
                 <div style="font-size:12px;color:#94a3b8;margin-bottom:8px;" data-i18n="converter_result">Valor Convertido</div>
-                <div class="result-value" id="result">—</div>
+                <div class="result-value" id="result" aria-live="polite">—</div>
             </div>
         </div>
     </section>
@@ -760,7 +836,7 @@
     <section class="section">
         <h2 class="section-title" data-i18n="video_title">O que é Bitcoin? - Vídeo Explicativo</h2>
         <div style="position:relative;width:100%;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;border:1px solid rgba(248,153,26,0.2);margin-bottom:40px;">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/Gc2en3nHxA4?start=8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;"></iframe>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/Gc2en3nHxA4?start=8" title="Vídeo explicativo: o que é Bitcoin" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;"></iframe>
         </div>
 
         <!-- CTA EBOOK -->
@@ -769,7 +845,8 @@
             <h2 class="ebook-title" data-i18n="ebook_title">Quer Aprender Mais?</h2>
             <p class="ebook-subtitle" data-i18n="ebook_subtitle">Compre o E-book Bitcoin para Iniciantes</p>
             <p class="ebook-desc" data-i18n="ebook_desc">Descubra como funcionam as transações, como armazenar com segurança, estratégias de investimento e muito mais! Um guia completo para iniciantes que querem entender o futuro do dinheiro.</p>
-            <a href="https://pay.hotmart.com/Q91970052P" target="_blank" class="ebook-button" data-i18n="ebook_button">🚀 Comprar E-book Agora</a>
+            <a href="https://pay.hotmart.com/Q91970052P" target="_blank" rel="noopener sponsored" class="ebook-button" data-i18n="ebook_button">🚀 Comprar E-book Agora</a>
+            <p class="ebook-note">Acesso imediato após a compra · Pagamento processado pela Hotmart</p>
         </div>
     </section>
 
@@ -793,7 +870,7 @@
     <section class="section">
         <h2 class="section-title" data-i18n="s3_title">Como Comprar Bitcoin em 5 Passos Simples</h2>
         <h3 data-i18n="s3_h1">Passo 1: Escolha uma Corretora Confiável</h3>
-        <p data-i18n="s3_p1_html">O primeiro passo para comprar Bitcoin é escolher uma corretora de criptomoedas confiável. As duas principais opções são <a href="https://www.binance.com/referral/earn-together/refer2earn-usdc/claim?hl=pt&ref=GRO_28502_8H8KI&utm_source=bitcoinagora" target="_blank">Binance</a> (a maior exchange do mundo com mais de 100 milhões de usuários) e <a href="https://www.bybit.com/invite?ref=RKKGRO" target="_blank">Bybit</a> (especializada em trading com 10 milhões de usuários). Ambas são reguladas e têm excelente reputação.</p>
+        <p data-i18n="s3_p1_html">O primeiro passo para comprar Bitcoin é escolher uma corretora de criptomoedas confiável. As duas principais opções são <a href="https://www.binance.com/referral/earn-together/refer2earn-usdc/claim?hl=pt&ref=GRO_28502_8H8KI&utm_source=bitcoinagora" target="_blank" rel="noopener sponsored">Binance</a> (a maior exchange do mundo com mais de 100 milhões de usuários) e <a href="https://www.bybit.com/invite?ref=RKKGRO" target="_blank" rel="noopener sponsored">Bybit</a> (especializada em trading com 10 milhões de usuários). Ambas são reguladas e têm excelente reputação.</p>
         <h3 data-i18n="s3_h2">Passo 2: Registre-se e Verifique sua Identidade</h3>
         <p data-i18n="s3_p2">Crie uma conta na corretora escolhida. Você precisará fornecer seu nome, email e criar uma senha forte. Após isso, a corretora pedirá para você verificar sua identidade enviando uma cópia do seu CPF e uma selfie. Este processo é obrigatório por lei (KYC - Know Your Customer) e geralmente leva 5-15 minutos.</p>
         <h3 data-i18n="s3_h3">Passo 3: Deposite Dinheiro</h3>
@@ -801,7 +878,7 @@
         <h3 data-i18n="s3_h4">Passo 4: Compre Bitcoin</h3>
         <p data-i18n="s3_p4">Com dinheiro na sua conta, navegue até a seção de compra de Bitcoin. Digite quanto Bitcoin deseja comprar e confirme a transação. A compra é instantânea e o Bitcoin aparecerá em sua carteira da corretora.</p>
         <h3 data-i18n="s3_h5">Passo 5: Transfira para uma Wallet Segura</h3>
-        <p data-i18n="s3_p5_html">Para máxima segurança, transfira seu Bitcoin de uma corretora para uma <a href="https://shop.ledger.com/pt/pages/referral-program?referral_code=KX6C02RWJNBKE" target="_blank">hardware wallet Ledger</a>. Uma hardware wallet é um dispositivo físico que armazena suas chaves privadas offline, protegendo seu Bitcoin de hackers e roubo online.</p>
+        <p data-i18n="s3_p5_html">Para máxima segurança, transfira seu Bitcoin de uma corretora para uma <a href="https://shop.ledger.com/pt/pages/referral-program?referral_code=KX6C02RWJNBKE" target="_blank" rel="noopener sponsored">hardware wallet Ledger</a>. Uma hardware wallet é um dispositivo físico que armazena suas chaves privadas offline, protegendo seu Bitcoin de hackers e roubo online.</p>
     </section>
 
     <!-- SEGURANÇA -->
@@ -1392,7 +1469,7 @@
                 <div class="affiliate-tag" data-i18n="aff_tag_exchange">Exchange</div>
                 <div class="affiliate-desc" data-i18n="aff_binance_desc">A maior exchange de criptomoedas do mundo. Mais de 100 milhões de usuários, taxas baixas, suporte em português e compra via PIX.</div>
                 <div class="affiliate-bonus" data-i18n="aff_binance_bonus">🎁 Bônus exclusivo no cadastro</div>
-                <a href="https://www.binance.com/referral/earn-together/refer2earn-usdc/claim?hl=pt&ref=GRO_28502_8H8KI&utm_source=bitcoinagora" target="_blank" class="affiliate-btn" data-i18n="aff_btn_exchange">Abrir Conta Grátis →</a>
+                <a href="https://www.binance.com/referral/earn-together/refer2earn-usdc/claim?hl=pt&ref=GRO_28502_8H8KI&utm_source=bitcoinagora" target="_blank" rel="noopener sponsored" class="affiliate-btn" data-i18n="aff_btn_exchange">Abrir Conta Grátis →</a>
                 <div class="affiliate-note" data-i18n="aff_note">Link de afiliado — sem custo extra para você</div>
             </div>
 
@@ -1403,7 +1480,7 @@
                 <div class="affiliate-tag" data-i18n="aff_tag_exchange">Exchange</div>
                 <div class="affiliate-desc" data-i18n="aff_bybit_desc">Exchange especializada em trading avançado. Interface intuitiva, alta liquidez e ferramentas profissionais para todos os níveis.</div>
                 <div class="affiliate-bonus" data-i18n="aff_bybit_bonus">🎁 Até $30.000 em bônus de boas-vindas</div>
-                <a href="https://www.bybit.com/invite?ref=RKKGRO" target="_blank" class="affiliate-btn" data-i18n="aff_btn_exchange">Abrir Conta Grátis →</a>
+                <a href="https://www.bybit.com/invite?ref=RKKGRO" target="_blank" rel="noopener sponsored" class="affiliate-btn" data-i18n="aff_btn_exchange">Abrir Conta Grátis →</a>
                 <div class="affiliate-note" data-i18n="aff_note">Link de afiliado — sem custo extra para você</div>
             </div>
 
@@ -1414,7 +1491,7 @@
                 <div class="affiliate-tag" data-i18n="aff_tag_wallet">Hardware Wallet</div>
                 <div class="affiliate-desc" data-i18n="aff_ledger_desc">A hardware wallet mais segura do mundo. Guarde seu Bitcoin offline e proteja seus ativos de hackers e ataques online.</div>
                 <div class="affiliate-bonus" data-i18n="aff_ledger_bonus">🔒 Segurança máxima para seu Bitcoin</div>
-                <a href="https://shop.ledger.com/pt/pages/referral-program?referral_code=KX6C02RWJNBKE" target="_blank" class="affiliate-btn" data-i18n="aff_btn_wallet">Comprar Ledger →</a>
+                <a href="https://shop.ledger.com/pt/pages/referral-program?referral_code=KX6C02RWJNBKE" target="_blank" rel="noopener sponsored" class="affiliate-btn" data-i18n="aff_btn_wallet">Comprar Ledger →</a>
                 <div class="affiliate-note" data-i18n="aff_note">Link de afiliado — sem custo extra para você</div>
             </div>
 
@@ -1425,7 +1502,7 @@
                 <div class="affiliate-tag" data-i18n="aff_tag_kast">Cartão Cripto</div>
                 <div class="affiliate-desc" data-i18n="aff_kast_desc">O cartão de débito cripto Kast que permite gastar seu Bitcoin e outras criptomoedas no dia a dia em qualquer estabelecimento do mundo. Sem conversão manual.</div>
                 <div class="affiliate-bonus" data-i18n="aff_kast_bonus">💳 Gaste cripto como dinheiro comum</div>
-                <a href="https://go.kast.xyz/VqVO/N137G56K" target="_blank" class="affiliate-btn" data-i18n="aff_btn_kast">Obter Cartão Kast Grátis →</a>
+                <a href="https://go.kast.xyz/VqVO/N137G56K" target="_blank" rel="noopener sponsored" class="affiliate-btn" data-i18n="aff_btn_kast">Obter Cartão Kast Grátis →</a>
                 <div class="affiliate-note" data-i18n="aff_note">Link de afiliado — sem custo extra para você</div>
             </div>
 
@@ -1436,7 +1513,7 @@
                 <div class="affiliate-tag" data-i18n="aff_tag_ebook">Guia Completo</div>
                 <div class="affiliate-desc" data-i18n="aff_ebook_desc">O guia definitivo Bitcoin para iniciantes. Aprenda blockchain, carteiras digitais, como comprar com segurança, estratégias de investimento e proteção dos seus ativos.</div>
                 <div class="affiliate-bonus" data-i18n="aff_ebook_bonus">⭐ Tudo que você precisa saber em um só lugar</div>
-                <a href="https://pay.hotmart.com/Q91970052P" target="_blank" class="affiliate-btn" data-i18n="aff_btn_ebook">Comprar E-book — R$29,90 →</a>
+                <a href="https://pay.hotmart.com/Q91970052P" target="_blank" rel="noopener sponsored" class="affiliate-btn" data-i18n="aff_btn_ebook">Comprar E-book — R$29,90 →</a>
                 <div class="affiliate-note" data-i18n="aff_note_ebook">Produto digital — acesso imediato após pagamento</div>
             </div>
 
@@ -1537,7 +1614,7 @@ const translations = {
         s2_p3: 'O blockchain não é apenas usado para Bitcoin. Muitas outras criptomoedas e aplicações descentralizadas usam essa tecnologia. Algumas empresas estão explorando blockchain para supply chain, contratos inteligentes, e até votação eletrônica.',
         s3_title: 'Como Comprar Bitcoin em 5 Passos Simples',
         s3_h1: 'Passo 1: Escolha uma Corretora Confiável',
-        s3_p1_html: 'O primeiro passo para comprar Bitcoin é escolher uma corretora de criptomoedas confiável. As duas principais opções são <a href="https://www.binance.com/referral/earn-together/refer2earn-usdc/claim?hl=pt&ref=GRO_28502_8H8KI&utm_source=bitcoinagora" target="_blank">Binance</a> (a maior exchange do mundo com mais de 100 milhões de usuários) e <a href="https://www.bybit.com/invite?ref=RKKGRO" target="_blank">Bybit</a> (especializada em trading com 10 milhões de usuários). Ambas são reguladas e têm excelente reputação.',
+        s3_p1_html: 'O primeiro passo para comprar Bitcoin é escolher uma corretora de criptomoedas confiável. As duas principais opções são <a href="https://www.binance.com/referral/earn-together/refer2earn-usdc/claim?hl=pt&ref=GRO_28502_8H8KI&utm_source=bitcoinagora" target="_blank" rel="noopener sponsored">Binance</a> (a maior exchange do mundo com mais de 100 milhões de usuários) e <a href="https://www.bybit.com/invite?ref=RKKGRO" target="_blank" rel="noopener sponsored">Bybit</a> (especializada em trading com 10 milhões de usuários). Ambas são reguladas e têm excelente reputação.',
         s3_h2: 'Passo 2: Registre-se e Verifique sua Identidade',
         s3_p2: 'Crie uma conta na corretora escolhida. Você precisará fornecer seu nome, email e criar uma senha forte. Após isso, a corretora pedirá para você verificar sua identidade enviando uma cópia do seu CPF e uma selfie. Este processo é obrigatório por lei (KYC - Know Your Customer) e geralmente leva 5-15 minutos.',
         s3_h3: 'Passo 3: Deposite Dinheiro',
@@ -1545,7 +1622,7 @@ const translations = {
         s3_h4: 'Passo 4: Compre Bitcoin',
         s3_p4: 'Com dinheiro na sua conta, navegue até a seção de compra de Bitcoin. Digite quanto Bitcoin deseja comprar e confirme a transação. A compra é instantânea e o Bitcoin aparecerá em sua carteira da corretora.',
         s3_h5: 'Passo 5: Transfira para uma Wallet Segura',
-        s3_p5_html: 'Para máxima segurança, transfira seu Bitcoin de uma corretora para uma <a href="https://shop.ledger.com/pt/pages/referral-program?referral_code=KX6C02RWJNBKE" target="_blank">hardware wallet Ledger</a>. Uma hardware wallet é um dispositivo físico que armazena suas chaves privadas offline, protegendo seu Bitcoin de hackers e roubo online.',
+        s3_p5_html: 'Para máxima segurança, transfira seu Bitcoin de uma corretora para uma <a href="https://shop.ledger.com/pt/pages/referral-program?referral_code=KX6C02RWJNBKE" target="_blank" rel="noopener sponsored">hardware wallet Ledger</a>. Uma hardware wallet é um dispositivo físico que armazena suas chaves privadas offline, protegendo seu Bitcoin de hackers e roubo online.',
         s4_title: 'Segurança em Bitcoin: Proteja Seu Investimento',
         s4_p1: 'A segurança é o aspecto mais importante ao investir em Bitcoin. Diferente de contas bancárias, não existe "recuperar" Bitcoin roubado. Portanto, proteger suas chaves privadas é essencial. Uma chave privada é uma sequência de números e letras que comprova a propriedade do seu Bitcoin.',
         s4_h1: 'Dicas de Segurança Essenciais:',
@@ -1675,7 +1752,7 @@ const translations = {
         s2_p3: 'Blockchain is not only used for Bitcoin. Many other cryptocurrencies and decentralized applications use this technology. Some companies are exploring blockchain for supply chain, smart contracts, and even electronic voting.',
         s3_title: 'How to Buy Bitcoin in 5 Simple Steps',
         s3_h1: 'Step 1: Choose a Reliable Exchange',
-        s3_p1_html: 'The first step to buying Bitcoin is choosing a reliable cryptocurrency exchange. The two main options are <a href="https://www.binance.com/referral/earn-together/refer2earn-usdc/claim?hl=pt&ref=GRO_28502_8H8KI&utm_source=bitcoinagora" target="_blank">Binance</a> (the world\'s largest exchange with over 100 million users) and <a href="https://www.bybit.com/invite?ref=RKKGRO" target="_blank">Bybit</a> (specialized in trading with 10 million users). Both are regulated and have excellent reputations.',
+        s3_p1_html: 'The first step to buying Bitcoin is choosing a reliable cryptocurrency exchange. The two main options are <a href="https://www.binance.com/referral/earn-together/refer2earn-usdc/claim?hl=pt&ref=GRO_28502_8H8KI&utm_source=bitcoinagora" target="_blank" rel="noopener sponsored">Binance</a> (the world\'s largest exchange with over 100 million users) and <a href="https://www.bybit.com/invite?ref=RKKGRO" target="_blank" rel="noopener sponsored">Bybit</a> (specialized in trading with 10 million users). Both are regulated and have excellent reputations.',
         s3_h2: 'Step 2: Register and Verify Your Identity',
         s3_p2: 'Create an account on your chosen exchange. You will need to provide your name, email, and create a strong password. The exchange will then ask you to verify your identity by uploading an ID document and a selfie. This process is legally required (KYC - Know Your Customer) and usually takes 5-15 minutes.',
         s3_h3: 'Step 3: Deposit Money',
@@ -1683,7 +1760,7 @@ const translations = {
         s3_h4: 'Step 4: Buy Bitcoin',
         s3_p4: 'With money in your account, navigate to the Bitcoin purchase section. Enter how much Bitcoin you want to buy and confirm the transaction. The purchase is instant and Bitcoin will appear in your exchange wallet.',
         s3_h5: 'Step 5: Transfer to a Secure Wallet',
-        s3_p5_html: 'For maximum security, transfer your Bitcoin from the exchange to a <a href="https://shop.ledger.com/pt/pages/referral-program?referral_code=KX6C02RWJNBKE" target="_blank">Ledger hardware wallet</a>. A hardware wallet is a physical device that stores your private keys offline, protecting your Bitcoin from hackers and online theft.',
+        s3_p5_html: 'For maximum security, transfer your Bitcoin from the exchange to a <a href="https://shop.ledger.com/pt/pages/referral-program?referral_code=KX6C02RWJNBKE" target="_blank" rel="noopener sponsored">Ledger hardware wallet</a>. A hardware wallet is a physical device that stores your private keys offline, protecting your Bitcoin from hackers and online theft.',
         s4_title: 'Bitcoin Security: Protect Your Investment',
         s4_p1: 'Security is the most important aspect of investing in Bitcoin. Unlike bank accounts, there is no "recovering" stolen Bitcoin. Therefore, protecting your private keys is essential. A private key is a sequence of numbers and letters that proves ownership of your Bitcoin.',
         s4_h1: 'Essential Security Tips:',
@@ -1813,7 +1890,7 @@ const translations = {
         s2_p3: 'El blockchain no solo se usa para Bitcoin. Muchas otras criptomonedas y aplicaciones descentralizadas usan esta tecnología. Algunas empresas están explorando blockchain para cadenas de suministro, contratos inteligentes e incluso votación electrónica.',
         s3_title: 'Cómo Comprar Bitcoin en 5 Pasos Simples',
         s3_h1: 'Paso 1: Elige un Exchange Confiable',
-        s3_p1_html: 'El primer paso para comprar Bitcoin es elegir un exchange de criptomonedas confiable. Las dos principales opciones son <a href="https://www.binance.com/referral/earn-together/refer2earn-usdc/claim?hl=pt&ref=GRO_28502_8H8KI&utm_source=bitcoinagora" target="_blank">Binance</a> (el exchange más grande del mundo con más de 100 millones de usuarios) y <a href="https://www.bybit.com/invite?ref=RKKGRO" target="_blank">Bybit</a> (especializado en trading con 10 millones de usuarios). Ambos están regulados y tienen excelente reputación.',
+        s3_p1_html: 'El primer paso para comprar Bitcoin es elegir un exchange de criptomonedas confiable. Las dos principales opciones son <a href="https://www.binance.com/referral/earn-together/refer2earn-usdc/claim?hl=pt&ref=GRO_28502_8H8KI&utm_source=bitcoinagora" target="_blank" rel="noopener sponsored">Binance</a> (el exchange más grande del mundo con más de 100 millones de usuarios) y <a href="https://www.bybit.com/invite?ref=RKKGRO" target="_blank" rel="noopener sponsored">Bybit</a> (especializado en trading con 10 millones de usuarios). Ambos están regulados y tienen excelente reputación.',
         s3_h2: 'Paso 2: Regístrate y Verifica tu Identidad',
         s3_p2: 'Crea una cuenta en el exchange elegido. Necesitarás proporcionar tu nombre, email y crear una contraseña fuerte. Luego, el exchange te pedirá verificar tu identidad enviando un documento de identidad y un selfie. Este proceso es obligatorio por ley (KYC) y generalmente tarda 5-15 minutos.',
         s3_h3: 'Paso 3: Deposita Dinero',
@@ -1821,7 +1898,7 @@ const translations = {
         s3_h4: 'Paso 4: Compra Bitcoin',
         s3_p4: 'Con dinero en tu cuenta, navega hasta la sección de compra de Bitcoin. Ingresa cuánto Bitcoin deseas comprar y confirma la transacción. La compra es instantánea y el Bitcoin aparecerá en tu billetera del exchange.',
         s3_h5: 'Paso 5: Transfiere a una Wallet Segura',
-        s3_p5_html: 'Para máxima seguridad, transfiere tu Bitcoin del exchange a una <a href="https://shop.ledger.com/pt/pages/referral-program?referral_code=KX6C02RWJNBKE" target="_blank">hardware wallet Ledger</a>. Una hardware wallet es un dispositivo físico que almacena tus claves privadas sin conexión, protegiendo tu Bitcoin de hackers y robos en línea.',
+        s3_p5_html: 'Para máxima seguridad, transfiere tu Bitcoin del exchange a una <a href="https://shop.ledger.com/pt/pages/referral-program?referral_code=KX6C02RWJNBKE" target="_blank" rel="noopener sponsored">hardware wallet Ledger</a>. Una hardware wallet es un dispositivo físico que almacena tus claves privadas sin conexión, protegiendo tu Bitcoin de hackers y robos en línea.',
         s4_title: 'Seguridad en Bitcoin: Protege tu Inversión',
         s4_p1: 'La seguridad es el aspecto más importante al invertir en Bitcoin. A diferencia de las cuentas bancarias, no existe forma de "recuperar" Bitcoin robado. Por lo tanto, proteger tus claves privadas es esencial. Una clave privada es una secuencia de números y letras que comprueba la propiedad del tu Bitcoin.',
         s4_h1: 'Consejos Esenciales de Seguridad:',
