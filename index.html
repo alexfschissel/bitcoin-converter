@@ -2044,6 +2044,7 @@ function updateDisplay(usd, brl, change24h, marketCapUsd, vol24hUsd) {
     convertCurrency();
     setApiStatus('live');
     priceLoaded = true;
+    try { localStorage.setItem('btcPriceCache', JSON.stringify({ usd, brl, change24h, marketCapUsd, vol24hUsd, pricesByMoeda, ts: Date.now() })); } catch (e) {}
 }
 
 async function fetchCoinGecko() {
@@ -2117,7 +2118,7 @@ async function fetchCoinGeckoAlt() {
 
 async function updatePrice() {
     setApiStatus('loading');
-    const methods = [fetchCoinGecko, fetchBinanceFallback, fetchCoinGeckoAlt];
+    const methods = [fetchBinanceFallback, fetchCoinGecko, fetchCoinGeckoAlt];
     for (const method of methods) {
         try { await method(); return; }
         catch (e) { console.warn(`⚠️ ${method.name} falhou:`, e.message); }
@@ -2156,11 +2157,7 @@ async function sendEmail() {
     if (!name || !email || !subject || !message) {
         alert('Preencha todos os campos!'); return;
     }
-    const text = subject + '
-
-' + message + '
-
-— ' + name + ' (' + email + ')';
+    const text = subject + '\n\n' + message + '\n\n— ' + name + ' (' + email + ')';
     try { await navigator.clipboard.writeText(text); } catch (e) { /* clipboard indisponível: usuário cola manualmente */ }
     window.open('https://www.instagram.com/bitcoinagorabr', '_blank', 'noopener');
     showFormMessage('success');
@@ -2178,8 +2175,15 @@ function showFormMessage(type) {
     }
 }
 
+try {
+    const cached = JSON.parse(localStorage.getItem('btcPriceCache') || 'null');
+    if (cached && cached.usd && Date.now() - cached.ts < 3600000) {
+        pricesByMoeda = cached.pricesByMoeda || {};
+        updateDisplay(cached.usd, cached.brl, cached.change24h || 0, cached.marketCapUsd, cached.vol24hUsd);
+    }
+} catch (e) {}
 updatePrice();
-setInterval(updatePrice, 30000);
+setInterval(updatePrice, 60000);
 </script>
 
 
