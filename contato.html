@@ -178,11 +178,7 @@ async function sendEmail() {
     const message = document.getElementById('contact_message').value.trim();
     const t = i18n[currentLang];
     if (!name || !email || !subject || !message) { alert(t.alert_fill); return; }
-    const text = subject + '
-
-' + message + '
-
-— ' + name + ' (' + email + ')';
+    const text = subject + '\n\n' + message + '\n\n— ' + name + ' (' + email + ')';
     try { await navigator.clipboard.writeText(text); } catch (e) { /* clipboard indisponível */ }
     window.open('https://www.instagram.com/bitcoinagorabr', '_blank', 'noopener');
     document.getElementById('successMessage').style.display = 'block';
